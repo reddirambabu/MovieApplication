@@ -1,3 +1,14 @@
 node_modules
 dist
 coverage
+
+package-lock.json
+
+*.min.js
+
+.env
+.env.*
+
+.vscode
+
+.idea
