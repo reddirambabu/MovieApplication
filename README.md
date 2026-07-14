@@ -1,39 +1,52 @@
-# 🎬 Stream+ — Production-Grade OTT Streaming Platform
+# MovieApplication (Stream+)
 
-## Overview
+> **Production-grade OTT Streaming Platform** built with **React 19**, **Vite**, **JavaScript**, and the **TMDB API**.
 
-**Stream+** is a production-grade OTT streaming platform inspired by modern streaming services such as Disney+ Hotstar. It is built using **React 19**, **Vite**, and the **TMDB API**, following scalable software architecture, reusable component design, and industry-standard coding practices.
-
-The project focuses on maintainability, performance, responsiveness, and clean architecture rather than simply displaying movie data.
-
-This repository is intended for:
-
-- Portfolio
-- Upskilling
-- React architecture learning
-- Production coding standards
-- Interview demonstrations
+> **Note:** This README is a comprehensive starter documentation based on the current project structure and the engineering practices configured in this repository.
 
 ---
 
-# Demo
+# Table of Contents
 
-After deployment, add screenshots or live demo links here.
+1. Project Overview
+2. Features
+3. Technology Stack
+4. Architecture
+5. Folder Structure
+6. Installation
+7. Environment Variables
+8. Available Scripts
+9. Coding Standards
+10. Git Workflow
+11. Repository Standards
+12. CI / Code Quality
+13. Security
+14. Deployment
+15. Roadmap
+16. License
+17. Author
 
-**Live Demo**
+---
 
-```
-https://your-vercel-url.vercel.app
-```
+# before commit need to check :
 
-**Screenshots**
+- npm run build
+- npm run lint
 
-- Home
-- Movies
-- Movie Details
-- TV Shows
-- Search
-- Watchlist
+# Project Overview
+
+Stream+ is a Hotstar-inspired OTT streaming application created for learning production-grade React architecture.
+
+Goals:
+
+- Clean Architecture
+- Reusable Components
+- Service Layer
+- Custom Hooks
+- Responsive UI
+- Enterprise Git Workflow
+- GitHub Actions Ready
+- Production Folder Structure
 
 ---
 
@@ -46,238 +59,100 @@ https://your-vercel-url.vercel.app
 - Popular Movies
 - Upcoming Movies
 - Top Rated Movies
-- Horizontal Movie Rows
-- Smooth Horizontal Scrolling
+- Horizontal Sliders
 
 ## Movies
 
-- Discover Movies
-- Genre Filtering
-- Sort Movies
+- Genre Filter
 - Pagination
 - Responsive Grid
-- Loading States
-- Error Handling
 
 ## Movie Details
 
-- Cinematic Hero Banner
-- Movie Poster
-- Rating
+- Hero Section
+- Poster
 - Runtime
-- Description
-- Cast Section
+- Rating
+- Overview
+- Cast (TMDB Credits)
 - Similar Movies
-
-## TV Shows
-
-- Trending Shows
-- Popular Shows
-- Top Rated Shows
-- Airing Today
 
 ## Search
 
 - Debounced Search
-- Live Results
-- Empty States
-- Loading Skeleton
+- Loading State
+- Empty State
 
 ## Watchlist
 
 - Local Storage
-- Add Movie
-- Remove Movie
 - Persistent Data
 
 ---
 
 # Technology Stack
 
-## Frontend
-
-- React 19
-- Vite
-- React Router DOM v7
-- Axios
-- React Icons
-- CSS3
-
-## API
-
-TMDB (The Movie Database)
-
-## Deployment
-
-- Vercel
-
----
-
-# Folder Structure
-
-```text
-src
-│
-├── api
-│     tmdbApi.js
-│
-├── assets
-│     fonts
-│     icons
-│     images
-│
-├── components
-│
-│   ├── common
-│   │      LoadingState
-│   │      Skeleton
-│   │
-│   ├── layout
-│   │      Navbar
-│   │      Footer
-│   │
-│   ├── movie
-│   │      CastList
-│   │      GenreFilter
-│   │      HeroBanner
-│   │      MovieCard
-│   │      MovieFilters
-│   │      MovieGrid
-│   │      MovieHero
-│   │      MovieInfo
-│   │      MovieRow
-│   │      MovieSkeleton
-│   │      Pagination
-│   │      RecommendationRow
-│   │      TrailerModal
-│   │
-│   └── ui
-│          Button
-│          Image
-│          SectionTitle
-│
-├── constants
-│      apiConstants.js
-│      routes.js
-│
-├── hooks
-│      useDebounce
-│      useHomeMovies
-│      useMovieDetails
-│      useMoviesPage
-│      useSearch
-│      useTVShowsPage
-│      useWatchlist
-│
-├── layouts
-│      MainLayout
-│
-├── pages
-│      Home
-│      Movies
-│      MovieDetails
-│      TVShows
-│      Search
-│      Watchlist
-│      NotFound
-│
-├── routes
-│      AppRouter.jsx
-│
-├── services
-│      imageService
-│      movieService
-│      tvService
-│      watchlistService
-│
-├── styles
-│      base
-│      components
-│      pages
-│
-└── utils
-```
+| Category   | Technology          |
+| ---------- | ------------------- |
+| Frontend   | React 19            |
+| Build Tool | Vite                |
+| Language   | JavaScript          |
+| Routing    | React Router DOM v7 |
+| HTTP       | Axios               |
+| Icons      | React Icons         |
+| Styling    | CSS3                |
+| API        | TMDB                |
 
 ---
 
 # Architecture
 
-```
 App
-
-↓
-
-React Router
-
-↓
-
-Main Layout
-
-↓
-
-Pages
-
-↓
-
-Reusable Components
-
-↓
-
-Custom Hooks
-
-↓
-
-Services
-
-↓
-
-TMDB API
-```
-
-The application follows a layered architecture to separate UI, business logic, and API communication.
+→ Router
+→ MainLayout
+→ Pages
+→ Components
+→ Hooks
+→ Services
+→ TMDB API
 
 ---
 
-# Coding Standards
+# Folder Structure
 
-- Functional Components
-- React Hooks
-- Reusable UI Components
-- Service Layer
-- No API calls inside UI Components
-- Responsive Design
-- Component-based Folder Structure
-- CSS Separation
-- Reusable Hooks
-- Lazy Loading
-- Error Boundaries Ready
-- Production Naming Conventions
+Current project structure follows:
+
+- api/
+- assets/
+- components/
+  - common
+  - layout
+  - movie
+  - ui
+- constants/
+- hooks/
+- layouts/
+- pages/
+- routes/
+- services/
+- styles/
+- utils/
+
+Each layer has a single responsibility:
+
+- Components = UI
+- Hooks = business logic
+- Services = API communication
+- Pages = screen composition
 
 ---
 
 # Installation
 
-Clone repository
-
 ```bash
-git clone https://github.com/<your-username>/stream-plus.git
-```
-
-Move into project
-
-```bash
-cd stream-plus
-```
-
-Install dependencies
-
-```bash
+git clone https://github.com/<your-username>/MovieApplication.git
+cd MovieApplication
 npm install
-```
-
-Start development server
-
-```bash
 npm run dev
 ```
 
@@ -285,161 +160,163 @@ npm run dev
 
 # Environment Variables
 
-Create a file named:
-
-```
-.env
-```
-
-Add:
+Create `.env`
 
 ```env
 VITE_TMDB_API_KEY=YOUR_TMDB_API_KEY
 ```
 
-Never commit `.env` to GitHub.
-
----
-
-# .env.example
-
-Create:
-
-```
-.env.example
-```
-
-Example:
+Create `.env.example`
 
 ```env
 VITE_TMDB_API_KEY=YOUR_API_KEY_HERE
 ```
 
----
-
-# Git Ignore
-
-Ensure the following files are ignored:
-
-```gitignore
-node_modules
-dist
-.env
-.env.local
-.env.production.local
-.env.development.local
-.vscode
-.DS_Store
-```
-
----
-
-# TMDB Setup
-
-1. Create an account at https://www.themoviedb.org/
-2. Generate an API Key.
-3. Add the key to your `.env` file.
-4. Restart the development server.
+Never commit `.env`.
 
 ---
 
 # Available Scripts
 
-Development
-
 ```bash
 npm run dev
-```
-
-Production Build
-
-```bash
 npm run build
-```
-
-Preview
-
-```bash
 npm run preview
-```
-
-Lint
-
-```bash
 npm run lint
+npm run format
+npm run format:check
 ```
 
 ---
 
-# Performance Optimizations
+# Coding Standards
 
-- React.memo
+- Functional Components
+- React Hooks
+- React.memo where appropriate
 - Lazy Loading
-- Dynamic Imports
-- Custom Hooks
-- Component Reuse
-- Image Optimization
-- API Layer Separation
-- Horizontal Virtual Rendering Ready
+- Service Layer
+- No API calls inside UI Components
+- Reusable Components
+- CSS Separation
+- BEM-friendly naming
 
 ---
 
-# Responsive Design
+# Git Workflow
 
-Supports
+main
+→ feature/feature-name
+→ commit
+→ push
+→ Pull Request
+→ Review
+→ Merge
+→ Delete Branch
 
-- Desktop
-- Laptop
-- Tablet
-- Mobile
+Use Conventional Commits:
+
+- feat:
+- fix:
+- docs:
+- refactor:
+- style:
+- chore:
+- build:
+- ci:
+- test:
 
 ---
 
-# Future Enhancements
+# Repository Standards
 
-- Authentication
-- User Profiles
-- Video Streaming
-- Continue Watching
-- Watch History
-- Trailer Modal
-- Theme Switching
-- Multiple Languages
-- Infinite Scroll
-- PWA
-- Offline Support
-- Notifications
-- Firebase Authentication
-- Backend Integration
-- Recommendation Engine
+Configured / Planned:
+
+- README
+- CONTRIBUTING
+- CODEOWNERS
+- Issue Templates
+- Pull Request Template
+- Branch Protection
+- ESLint
+- Prettier
+- EditorConfig
+- Husky
+- lint-staged
+- Commitlint
+- GitHub Actions
+- Dependabot
+- CodeQL
+
+---
+
+# CI / Code Quality
+
+CI performs:
+
+- Install
+- Build
+- Lint
+
+Pre-commit:
+
+- ESLint
+- Prettier
+
+Commit validation:
+
+- Conventional Commits
+
+---
+
+# Security
+
+- .env ignored
+- .env.example committed
+- Dependabot
+- CodeQL
+- Branch Protection
 
 ---
 
 # Deployment
 
-Recommended deployment:
+Recommended:
 
 - Vercel
 
-Build command
+Build:
 
 ```bash
 npm run build
 ```
 
-Output directory
+Output:
 
+```text
+dist/
 ```
-dist
-```
+
+---
+
+# Roadmap
+
+- Authentication
+- Trailer Modal
+- Continue Watching
+- User Profiles
+- Multi-language
+- PWA
+- Infinite Scroll
+- Backend Integration
 
 ---
 
 # License
 
-This project is developed for educational, learning, and portfolio purposes.
+Educational and portfolio project.
 
-Movie data is provided by **The Movie Database (TMDB)**.
+Movie data provided by TMDB.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
@@ -449,41 +326,19 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 **Rambabu**
 
-React Developer
+GitHub:
+https://github.com/<your-username>
 
-GitHub
-
-```
-https://github.com/<your-github-username>
-```
-
-LinkedIn
-
-```
-https://linkedin.com/in/<your-linkedin-profile>
-```
+LinkedIn:
+https://linkedin.com/in/<your-profile>
 
 ---
 
 # Acknowledgements
 
-- React Team
+- React
 - Vite
 - TMDB
 - React Router
 - Axios
 - React Icons
-
----
-
-# Support
-
-If you found this project helpful:
-
-⭐ Star the repository.
-
-Fork it.
-
-Share your feedback.
-
-Happy Coding! 🚀
