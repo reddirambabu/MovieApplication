@@ -1,0 +1,63 @@
+.movie-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+
+  gap: 24px;
+
+  width: 100%;
+
+  margin-top: 32px;
+}
+
+.movie-grid__empty {
+  width: 100%;
+
+  min-height: 250px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  color: var(--text-secondary);
+}
+
+.movie-grid__empty p {
+  margin: 0;
+
+  font-size: 16px;
+}
+
+/*
+=========================================
+RESPONSIVE
+=========================================
+*/
+
+@media (max-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+}

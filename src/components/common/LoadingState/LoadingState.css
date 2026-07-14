@@ -1,0 +1,67 @@
+/*
+========================================
+LOADING STATE
+========================================
+*/
+
+.loading-state {
+  width: 100%;
+}
+
+/*
+========================================
+MOVIE GRID
+========================================
+*/
+
+.loading-state__grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+
+  gap: 1.5rem;
+
+  width: 100%;
+
+  padding: 1.5rem 0;
+}
+
+/*
+========================================
+DETAILS
+========================================
+*/
+
+.loading-state--details {
+  padding: 2rem 0;
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width: 992px) {
+  .loading-state__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .loading-state__grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .loading-state__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0.875rem;
+  }
+}

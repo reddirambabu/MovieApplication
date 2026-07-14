@@ -1,0 +1,81 @@
+.movie-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.movie-filters__control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.movie-filters__label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.movie-filters__select {
+  min-width: 200px;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+
+  border: 1px solid var(--border-color);
+
+  background-color: var(--surface-color);
+
+  color: var(--text-primary);
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.movie-filters__select:hover {
+  border-color: var(--primary-color);
+}
+
+.movie-filters__select:focus {
+  border-color: var(--primary-color);
+}
+
+/*
+=========================================
+RESPONSIVE
+=========================================
+*/
+
+@media (max-width: 768px) {
+  .movie-filters {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 16px;
+  }
+
+  .movie-filters__control {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  .movie-filters__select {
+    width: 100%;
+  }
+}

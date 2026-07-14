@@ -1,0 +1,164 @@
+/*
+========================================
+TYPOGRAPHY SYSTEM
+========================================
+*/
+
+body {
+  font-family: var(--font-family-primary);
+
+  font-size: var(--font-size-md);
+
+  font-weight: var(--font-weight-regular);
+
+  color: var(--color-text-primary);
+
+  background: var(--color-background);
+}
+
+/*
+========================================
+HEADINGS
+========================================
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text-primary);
+
+  line-height: 1.2;
+
+  letter-spacing: -0.02em;
+}
+
+/*
+========================================
+HEADING SCALE
+========================================
+*/
+
+h1 {
+  font-size: var(--font-size-3xl);
+
+  font-weight: var(--font-weight-bold);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+
+  font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+
+  font-weight: var(--font-weight-semibold);
+}
+
+/*
+========================================
+PARAGRAPH
+========================================
+*/
+
+p {
+  color: var(--color-text-secondary);
+
+  line-height: 1.6;
+}
+
+/*
+========================================
+TEXT UTILITIES
+========================================
+*/
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/*
+========================================
+MOVIE UI TYPOGRAPHY
+========================================
+*/
+
+.movie-title {
+  font-size: var(--font-size-md);
+
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-text-primary);
+}
+
+.movie-meta {
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-secondary);
+}
+
+/*
+========================================
+HERO TYPOGRAPHY
+========================================
+*/
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+
+  font-weight: var(--font-weight-bold);
+
+  line-height: 1.05;
+}
+
+.hero-description {
+  max-width: 650px;
+
+  font-size: var(--font-size-lg);
+
+  color: var(--color-text-secondary);
+}
+
+/*
+========================================
+BUTTON TEXT
+========================================
+*/
+
+.button-text {
+  font-size: var(--font-size-md);
+
+  font-weight: var(--font-weight-semibold);
+}
+
+/*
+========================================
+RESPONSIVE TYPOGRAPHY
+========================================
+*/
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .hero-description {
+    font-size: var(--font-size-md);
+  }
+}

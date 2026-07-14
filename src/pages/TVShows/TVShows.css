@@ -1,0 +1,9 @@
+.tvshows-page {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.tvshows-page__section {
+  padding: 2rem 0;
+}

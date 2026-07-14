@@ -1,0 +1,101 @@
+.movies-page {
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding: 100px 40px 60px;
+}
+
+.movies-page__header {
+  margin-bottom: 32px;
+}
+
+.movies-page__title {
+  margin: 0 0 12px;
+
+  font-size: 42px;
+
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+.movies-page__description {
+  max-width: 700px;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 16px;
+
+  line-height: 1.6;
+}
+
+.movies-page__filters {
+  margin-bottom: 32px;
+}
+
+.movies-page__content {
+  width: 100%;
+}
+
+.movies-page__error {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 300px;
+
+  text-align: center;
+
+  color: var(--text-secondary);
+}
+
+.movies-page__error h2 {
+  margin-bottom: 12px;
+
+  color: var(--text-primary);
+
+  font-size: 24px;
+}
+
+.movies-page__error p {
+  margin: 0;
+
+  font-size: 15px;
+}
+
+/*
+=========================================
+RESPONSIVE
+=========================================
+*/
+
+@media (max-width: 768px) {
+  .movies-page {
+    padding: 90px 20px 40px;
+  }
+
+  .movies-page__title {
+    font-size: 32px;
+  }
+
+  .movies-page__description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movies-page {
+    padding: 80px 16px 30px;
+  }
+
+  .movies-page__title {
+    font-size: 28px;
+  }
+}

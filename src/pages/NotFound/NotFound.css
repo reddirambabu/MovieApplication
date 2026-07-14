@@ -1,0 +1,105 @@
+/*
+========================================
+NOT FOUND PAGE
+========================================
+*/
+
+.not-found {
+  min-height: calc(100vh - 72px);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding-block: var(--space-16);
+}
+
+/*
+========================================
+CONTAINER
+========================================
+*/
+
+.not-found__container {
+  display: flex;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+/*
+========================================
+CONTENT
+========================================
+*/
+
+.not-found__content {
+  max-width: 600px;
+}
+
+/*
+========================================
+ERROR CODE
+========================================
+*/
+
+.not-found__code {
+  font-size: clamp(6rem, 15vw, 12rem);
+
+  font-weight: var(--font-weight-bold);
+
+  line-height: 1;
+
+  color: var(--color-primary);
+
+  margin-bottom: var(--space-5);
+}
+
+/*
+========================================
+TITLE
+========================================
+*/
+
+.not-found__title {
+  font-size: var(--font-size-2xl);
+
+  font-weight: var(--font-weight-semibold);
+
+  margin-bottom: var(--space-4);
+}
+
+/*
+========================================
+DESCRIPTION
+========================================
+*/
+
+.not-found__description {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+
+  line-height: 1.6;
+
+  margin-bottom: var(--space-8);
+}
+
+/*
+========================================
+MOBILE
+========================================
+*/
+
+@media (max-width: 600px) {
+  .not-found {
+    padding-block: var(--space-10);
+  }
+
+  .not-found__title {
+    font-size: var(--font-size-xl);
+  }
+}

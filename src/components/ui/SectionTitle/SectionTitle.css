@@ -1,0 +1,113 @@
+/*
+========================================
+SECTION TITLE
+========================================
+*/
+
+.section-title {
+  width: 100%;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: var(--space-6);
+
+  margin-bottom: var(--space-6);
+}
+
+/*
+========================================
+CONTENT
+========================================
+*/
+
+.section-title__content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: var(--space-2);
+}
+
+/*
+========================================
+HEADING
+========================================
+*/
+
+.section-title__heading {
+  font-size: var(--font-size-xl);
+
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-text-primary);
+
+  letter-spacing: -0.02em;
+}
+
+/*
+========================================
+SUBTITLE
+========================================
+*/
+
+.section-title__subtitle {
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-secondary);
+}
+
+/*
+========================================
+ACTION LINK
+========================================
+*/
+
+.section-title__action {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--space-2);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+
+  font-weight: var(--font-weight-medium);
+
+  transition: var(--transition-fast);
+}
+
+.section-title__action::after {
+  content: '→';
+
+  transition: var(--transition-fast);
+}
+
+.section-title__action:hover {
+  color: var(--color-text-primary);
+}
+
+.section-title__action:hover::after {
+  transform: translateX(4px);
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width: 600px) {
+  .section-title {
+    align-items: center;
+  }
+
+  .section-title__heading {
+    font-size: var(--font-size-lg);
+  }
+}

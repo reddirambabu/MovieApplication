@@ -1,0 +1,105 @@
+/*
+========================================
+IMAGE BASE
+========================================
+*/
+
+.image {
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  object-fit: cover;
+
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+/*
+========================================
+IMAGE HOVER EFFECT
+========================================
+*/
+
+.image:hover {
+  transform: scale(1.02);
+}
+
+/*
+========================================
+IMAGE ASPECT RATIOS
+========================================
+*/
+
+.image--poster {
+  aspect-ratio: 2 / 3;
+
+  object-fit: cover;
+}
+
+.image--landscape {
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+}
+
+.image--square {
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+}
+
+/*
+========================================
+IMAGE ROUNDED
+========================================
+*/
+
+.image--rounded {
+  border-radius: var(--radius-md);
+}
+
+.image--rounded-large {
+  border-radius: var(--radius-xl);
+}
+
+/*
+========================================
+IMAGE LOADING EFFECT
+========================================
+*/
+
+.image:not([src]) {
+  opacity: 0;
+}
+
+.image[src] {
+  opacity: 1;
+}
+
+/*
+========================================
+IMAGE CONTAINER SUPPORT
+========================================
+*/
+
+.image-wrapper {
+  overflow: hidden;
+
+  border-radius: inherit;
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width: 768px) {
+  .image:hover {
+    transform: none;
+  }
+}
