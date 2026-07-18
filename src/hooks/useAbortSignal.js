@@ -5,6 +5,7 @@
  * Creates an AbortSignal for cancellable async requests.
  * Automatically aborts pending requests on unmount.
  * =====================================================
+ * for example usage, see src/hooks/useTVShowsPage.js
  */
 
 import { useEffect, useState } from 'react';
