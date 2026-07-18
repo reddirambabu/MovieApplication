@@ -1,45 +1,71 @@
 import { useEffect, useState } from 'react';
 
-function useTVShows(serviceMethod) {
+import tvService from '../services/tvService';
+
+/**
+ * useTVShowsPage Hook
+ * Fetches TV shows data for the TV shows page
+ */
+function useTVShowsPage() {
   const [tvShows, setTVShows] = useState([]);
-
+  const [trendingTVShows, setTrendingTVShows] = useState([]);
+  const [popularTVShows, setPopularTVShows] = useState([]);
+  const [topRatedTVShows, setTopRatedTVShows] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    let isMounted = true;
+    let ignore = false;
 
-    async function fetchTVShows() {
+    async function loadTVShows() {
       try {
-        const response = await serviceMethod();
+        const [trendingResponse, popularResponse, topRatedResponse] = await Promise.all([
+          tvService.getTrendingTVShows(),
+          tvService.getPopularTVShows(),
+          tvService.getTopRatedTVShows(),
+        ]);
 
-        if (isMounted) {
-          setTVShows(response.data.results || []);
+        if (ignore) {
+          return;
         }
+
+        const allTVShows = [
+          ...(trendingResponse.data?.results || []),
+          ...(popularResponse.data?.results || []),
+          ...(topRatedResponse.data?.results || []),
+        ];
+
+        setTVShows(allTVShows);
+        setTrendingTVShows(trendingResponse.data?.results || []);
+        setPopularTVShows(popularResponse.data?.results || []);
+        setTopRatedTVShows(topRatedResponse.data?.results || []);
+        setError('');
       } catch (err) {
-        if (isMounted) {
-          setError(err.message);
+        if (!ignore) {
+          setError(err.message || 'Failed to load TV shows');
         }
       } finally {
-        if (isMounted) {
+        if (!ignore) {
           setLoading(false);
         }
       }
     }
 
-    fetchTVShows();
+    loadTVShows();
 
     return () => {
-      isMounted = false;
+      ignore = true;
     };
-  }, [serviceMethod]);
+  }, []);
 
   return {
     tvShows,
+    trendingTVShows,
+    popularTVShows,
+    topRatedTVShows,
     loading,
     error,
   };
 }
 
-export default useTVShows;
+export default useTVShowsPage;

@@ -4,7 +4,11 @@ import MovieCard from '../MovieCard/MovieCard';
 
 import './MovieGrid.css';
 
-function MovieGrid({ movies = [], emptyMessage = 'No movies found.' }) {
+/**
+ * MovieGrid Component
+ * Displays movies in a responsive grid
+ */
+function MovieGrid({ movies = [], emptyMessage = 'No movies found.', onPlayClick }) {
   if (!movies.length) {
     return (
       <div className="movie-grid__empty">
@@ -16,7 +20,7 @@ function MovieGrid({ movies = [], emptyMessage = 'No movies found.' }) {
   return (
     <section className="movie-grid">
       {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
+        <MovieCard key={movie.id} movie={movie} onPlayClick={onPlayClick} />
       ))}
     </section>
   );

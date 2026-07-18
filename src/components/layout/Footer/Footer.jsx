@@ -1,106 +1,71 @@
-import { FaFacebook, FaInstagram, FaYoutube, FaTwitter } from 'react-icons/fa';
+import { NavLink } from 'react-router-dom';
+import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
 
 import './Footer.css';
 
-function Footer() {
-  const footerLinks = [
-    {
-      id: 1,
-      label: 'Home',
-      path: '/',
-    },
+const FOOTER_LINKS = [
+  { label: 'Home', path: '/' },
+  { label: 'Movies', path: '/movies' },
+  { label: 'TV Shows', path: '/tv-shows' },
+  { label: 'Watchlist', path: '/watchlist' },
+];
 
-    {
-      id: 2,
-      label: 'Movies',
-      path: '/movies',
-    },
+const SOCIAL_LINKS = [
+  { Icon: FaFacebook, label: 'Facebook', href: '#' },
+  { Icon: FaInstagram, label: 'Instagram', href: '#' },
+  { Icon: FaYoutube, label: 'YouTube', href: '#' },
+  { Icon: FaTwitter, label: 'Twitter', href: '#' },
+];
 
-    {
-      id: 3,
-      label: 'TV Shows',
-      path: '/tv-shows',
-    },
+const Footer = () => (
+  <footer className="footer">
+    <div className="container footer__container">
+      <section className="footer__brand">
+        <h3 className="footer__logo">Stream+</h3>
 
-    {
-      id: 4,
-      label: 'Watchlist',
-      path: '/watchlist',
-    },
-  ];
+        <p className="footer__description">
+          Stream your favourite movies and shows anytime, anywhere.
+        </p>
+      </section>
 
-  const socialLinks = [
-    {
-      id: 1,
-      icon: <FaFacebook />,
-      label: 'Facebook',
-    },
+      <nav className="footer__navigation" aria-label="Footer navigation">
+        <h4 className="footer__title">Explore</h4>
 
-    {
-      id: 2,
-      icon: <FaInstagram />,
-      label: 'Instagram',
-    },
+        <ul className="footer__links">
+          {FOOTER_LINKS.map(({ label, path }) => (
+            <li key={path} className="footer__item">
+              <NavLink to={path}>{label}</NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-    {
-      id: 3,
-      icon: <FaYoutube />,
-      label: 'YouTube',
-    },
+      <section className="footer__social">
+        <h4 className="footer__title">Follow Us</h4>
 
-    {
-      id: 4,
-      icon: <FaTwitter />,
-      label: 'Twitter',
-    },
-  ];
-
-  return (
-    <footer className="footer">
-      <div className="container footer__container">
-        <div className="footer__brand">
-          <h3 className="footer__logo">Stream+</h3>
-
-          <p className="footer__description">
-            Stream your favourite movies and shows anytime, anywhere.
-          </p>
+        <div className="footer__social-list">
+          {SOCIAL_LINKS.map(({ Icon, label, href }) => (
+            <a
+              key={label}
+              href={href}
+              className="footer__social-link"
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon />
+            </a>
+          ))}
         </div>
+      </section>
+    </div>
 
-        <div className="footer__navigation">
-          <h4 className="footer__title">Explore</h4>
-
-          <ul className="footer__links">
-            {footerLinks.map((item) => (
-              <li key={item.id} className="footer__item">
-                <a href={item.path}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="footer__social">
-          <h4 className="footer__title">Follow Us</h4>
-
-          <div className="footer__social-list">
-            {socialLinks.map((item) => (
-              <a key={item.id} href="#" className="footer__social-link" aria-label={item.label}>
-                {item.icon}
-              </a>
-            ))}
-          </div>
-        </div>
+    <div className="footer__bottom">
+      <div className="container">
+        <p>© {new Date().getFullYear()} Stream+. All rights reserved.</p>
       </div>
-
-      <div className="footer__bottom">
-        <div className="container">
-          <p>
-            © {new Date().getFullYear()}
-            Stream+. All rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}
+    </div>
+  </footer>
+);
 
 export default Footer;

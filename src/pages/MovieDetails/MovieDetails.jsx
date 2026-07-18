@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useParams } from 'react-router-dom';
 
@@ -14,14 +14,22 @@ import CastList from '../../components/movie/CastList/CastList';
 
 import LoadingState from '../../components/common/LoadingState/LoadingState';
 
+import VideoPlayer from '../../components/common/VideoPlayer/VideoPlayer';
+
 import useMovieDetails from '../../hooks/useMovieDetails';
 
 import './MovieDetails.css';
 
+/**
+ * MovieDetails Page
+ * Displays complete movie information with player, cast, and recommendations
+ */
 function MovieDetails() {
   const { movieId } = useParams();
 
   const { movie, similarMovies, loading, error } = useMovieDetails(movieId);
+
+  const [playerOpen, setPlayerOpen] = useState(false);
 
   if (loading) {
     return (
@@ -87,6 +95,10 @@ function MovieDetails() {
                 size="large"
 
                 icon={<FaPlay />}
+
+                onClick={() => setPlayerOpen(true)}
+
+                title="Play movie"
               >
                 Play Now
               </Button>
@@ -97,6 +109,8 @@ function MovieDetails() {
                 variant="secondary"
 
                 icon={<FaPlus />}
+
+                title="Add to watchlist"
               >
                 Watchlist
               </Button>
@@ -116,6 +130,9 @@ function MovieDetails() {
           movies={similarMovies}
         />
       </section>
+
+      {/* Video Player Modal */}
+      <VideoPlayer movie={movie} isOpen={playerOpen} onClose={() => setPlayerOpen(false)} />
     </main>
   );
 }

@@ -1,43 +1,35 @@
 import { lazy } from 'react';
-
-import { Routes, Route } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import MainLayout from '../layouts/MainLayout/MainLayout';
 
 const Home = lazy(() => import('../pages/Home/Home'));
-
 const Movies = lazy(() => import('../pages/Movies/Movies'));
-
 const TVShows = lazy(() => import('../pages/TVShows/TVShows'));
-
 const MovieDetails = lazy(() => import('../pages/MovieDetails/MovieDetails'));
-
 const Search = lazy(() => import('../pages/Search/Search'));
-
 const Watchlist = lazy(() => import('../pages/Watchlist/Watchlist'));
-
 const NotFound = lazy(() => import('../pages/NotFound/NotFound'));
 
-function AppRoutes() {
-  return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
+const routes = [
+  { path: '/', Component: Home },
+  { path: '/movies', Component: Movies },
+  { path: '/movie/:movieId', Component: MovieDetails },
+  { path: '/tv-shows', Component: TVShows },
+  { path: '/search', Component: Search },
+  { path: '/watchlist', Component: Watchlist },
+];
 
-        <Route path="/movies" element={<Movies />} />
+const AppRoutes = () => (
+  <Routes>
+    <Route element={<MainLayout />}>
+      {routes.map(({ path, Component }) => (
+        <Route key={path} path={path} element={<Component />} />
+      ))}
+    </Route>
 
-        <Route path="/movie/:movieId" element={<MovieDetails />} />
-
-        <Route path="/tv-shows" element={<TVShows />} />
-
-        <Route path="/search" element={<Search />} />
-
-        <Route path="/watchlist" element={<Watchlist />} />
-      </Route>
-
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-}
+    <Route path="*" element={<NotFound />} />
+  </Routes>
+);
 
 export default AppRoutes;

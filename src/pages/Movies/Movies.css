@@ -40,6 +40,54 @@
   width: 100%;
 }
 
+.movies-page__results-info {
+  margin-bottom: var(--space-6);
+
+  padding: var(--space-4);
+
+  background: rgba(229, 0, 61, 0.08);
+
+  border-left: 3px solid var(--color-primary);
+
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-md);
+}
+
+.movies-page__results-info p {
+  margin: 0;
+}
+
+.movies-page__empty {
+  min-height: 250px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  color: var(--color-text-secondary);
+
+  background: linear-gradient(135deg, rgba(229, 0, 61, 0.05), rgba(229, 0, 61, 0.02));
+
+  border: 1px solid rgba(229, 0, 61, 0.1);
+
+  border-radius: var(--radius-lg);
+
+  padding: var(--space-8);
+}
+
+.movies-page__empty p {
+  margin: 0;
+
+  font-size: var(--font-size-md);
+}
+
 .movies-page__error {
   display: flex;
 

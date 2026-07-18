@@ -1,45 +1,47 @@
-import React from 'react';
-
+import React, { useState } from 'react';
 import useMoviesPage from '../../hooks/useMoviesPage';
-
 import MovieFilters from '../../components/movie/MovieFilters/MovieFilters';
-
 import GenreFilter from '../../components/movie/GenreFilter/GenreFilter';
-
+import LetterFilter from '../../components/movie/LetterFilter/LetterFilter';
 import MovieGrid from '../../components/movie/MovieGrid/MovieGrid';
-
 import Pagination from '../../components/movie/Pagination/Pagination';
-
 import LoadingState from '../../components/common/LoadingState/LoadingState';
-
+import VideoPlayer from '../../components/common/VideoPlayer/VideoPlayer';
+import filterMoviesByLetter from '../../utils/filterMoviesByLetter';
 import './Movies.css';
 
+/**
+ * Movies Page
+ * Displays filterable movie list with letter filter, genres, and sorting
+ */
 function Movies() {
   const {
     movies,
-
     genres,
-
     filters,
-
     page,
-
     totalPages,
-
     loading,
-
     genresLoading,
-
     error,
-
     updateGenre,
-
     updateSort,
-
     resetFilters,
-
     goToPage,
   } = useMoviesPage();
+
+  const [selectedLetter, setSelectedLetter] = useState(null);
+  const [playerMovie, setPlayerMovie] = useState(null);
+  const [playerOpen, setPlayerOpen] = useState(false);
+
+  // Filter movies by letter
+  const filteredMovies = filterMoviesByLetter(movies, selectedLetter);
+
+  // Handle play button click
+  const handlePlay = (movie) => {
+    setPlayerMovie(movie);
+    setPlayerOpen(true);
+  };
 
   if (loading) {
     return (
@@ -84,13 +86,37 @@ function Movies() {
           onGenreChange={updateGenre}
           loading={genresLoading}
         />
+
+        <LetterFilter selectedLetter={selectedLetter} onLetterChange={setSelectedLetter} />
       </section>
 
       <section className="movies-page__content">
-        <MovieGrid movies={movies} emptyMessage="No movies found." />
+        {filteredMovies.length > 0 ? (
+          <>
+            <div className="movies-page__results-info">
+              <p>
+                Showing {filteredMovies.length} movie{filteredMovies.length !== 1 ? 's' : ''}
+                {selectedLetter && ` starting with "${selectedLetter}"`}
+              </p>
+            </div>
 
-        <Pagination currentPage={page} totalPages={totalPages} onPageChange={goToPage} />
+            <MovieGrid
+              movies={filteredMovies}
+              emptyMessage="No movies found."
+              onPlayClick={handlePlay}
+            />
+
+            <Pagination currentPage={page} totalPages={totalPages} onPageChange={goToPage} />
+          </>
+        ) : (
+          <div className="movies-page__empty">
+            <p>No movies found matching your filters.</p>
+          </div>
+        )}
       </section>
+
+      {/* Video Player Modal */}
+      <VideoPlayer movie={playerMovie} isOpen={playerOpen} onClose={() => setPlayerOpen(false)} />
     </main>
   );
 }

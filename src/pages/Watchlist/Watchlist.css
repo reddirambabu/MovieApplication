@@ -55,7 +55,7 @@ EMPTY STATE
 */
 
 .watchlist-page__empty {
-  min-height: 300px;
+  min-height: 400px;
 
   display: flex;
 
@@ -65,21 +65,41 @@ EMPTY STATE
 
   justify-content: center;
 
-  gap: var(--space-4);
+  gap: var(--space-6);
 
-  background: var(--color-surface);
+  background: linear-gradient(135deg, rgba(229, 0, 61, 0.05), rgba(229, 0, 61, 0.02));
 
   border-radius: var(--radius-lg);
 
+  border: 1px solid rgba(229, 0, 61, 0.1);
+
   text-align: center;
+
+  padding: var(--space-8);
+}
+
+.watchlist-page__empty-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: var(--space-4);
 }
 
 .watchlist-page__empty h2 {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-2xl);
+
+  margin: 0;
 }
 
 .watchlist-page__empty p {
   color: var(--color-text-secondary);
+
+  margin: 0;
+
+  font-size: var(--font-size-md);
 }
 
 /*

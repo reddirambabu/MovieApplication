@@ -1,0 +1,205 @@
+/*
+========================================
+LETTER FILTER
+========================================
+*/
+
+.letter-filter {
+  background: linear-gradient(135deg, rgba(229, 0, 61, 0.08), rgba(229, 0, 61, 0.03));
+
+  border: 1px solid rgba(229, 0, 61, 0.15);
+
+  border-radius: var(--radius-lg);
+
+  padding: var(--space-6);
+
+  margin-bottom: var(--space-8);
+}
+
+/*
+========================================
+HEADER
+========================================
+*/
+
+.letter-filter__header {
+  margin-bottom: var(--space-4);
+}
+
+.letter-filter__title {
+  font-size: var(--font-size-lg);
+
+  font-weight: var(--font-weight-bold);
+
+  margin: 0;
+
+  color: var(--color-text-primary);
+}
+
+/*
+========================================
+LETTERS
+========================================
+*/
+
+.letter-filter__letters {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+
+  gap: var(--space-2);
+
+  margin-bottom: var(--space-4);
+}
+
+.letter-filter__button {
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-md);
+
+  padding: var(--space-2);
+
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-sm);
+
+  font-weight: var(--font-weight-bold);
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 36px;
+
+  text-transform: uppercase;
+}
+
+.letter-filter__button:hover {
+  background: rgba(229, 0, 61, 0.2);
+
+  border-color: var(--color-primary);
+
+  color: var(--color-primary);
+
+  transform: translateY(-2px);
+}
+
+.letter-filter__button--active {
+  background: var(--color-primary);
+
+  border-color: var(--color-primary);
+
+  color: white;
+
+  box-shadow: 0 0 16px rgba(229, 0, 61, 0.4);
+}
+
+.letter-filter__button--active:hover {
+  background: #d60038;
+
+  transform: translateY(-2px);
+}
+
+/*
+========================================
+CLEAR BUTTON
+========================================
+*/
+
+.letter-filter__clear {
+  width: 100%;
+
+  padding: var(--space-3) var(--space-4);
+
+  background: rgba(229, 0, 61, 0.15);
+
+  border: 1px solid rgba(229, 0, 61, 0.3);
+
+  border-radius: var(--radius-md);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+
+  font-weight: var(--font-weight-medium);
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+}
+
+.letter-filter__clear:hover {
+  background: rgba(229, 0, 61, 0.25);
+
+  border-color: var(--color-primary);
+
+  transform: translateY(-2px);
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width: 900px) {
+  .letter-filter {
+    padding: var(--space-4);
+
+    margin-bottom: var(--space-6);
+  }
+
+  .letter-filter__letters {
+    grid-template-columns: repeat(auto-fit, minmax(32px, 1fr));
+
+    gap: var(--space-1);
+  }
+
+  .letter-filter__button {
+    padding: var(--space-1);
+
+    font-size: 0.85rem;
+
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .letter-filter {
+    padding: var(--space-3);
+
+    margin-bottom: var(--space-4);
+  }
+
+  .letter-filter__title {
+    font-size: var(--font-size-md);
+  }
+
+  .letter-filter__letters {
+    grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+
+    gap: var(--space-1);
+  }
+
+  .letter-filter__button {
+    padding: 2px 4px;
+
+    font-size: 0.75rem;
+
+    min-height: 28px;
+  }
+
+  .letter-filter__clear {
+    padding: var(--space-2) var(--space-3);
+
+    font-size: var(--font-size-xs);
+  }
+}

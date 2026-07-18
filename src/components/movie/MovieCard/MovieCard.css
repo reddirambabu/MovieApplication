@@ -125,11 +125,25 @@ ACTION BUTTONS
   color: black;
 
   transition: 0.25s;
+
+  cursor: pointer;
+
+  font-size: 1.2rem;
 }
 
 .movie-card__play:hover,
 .movie-card__watchlist:hover {
   transform: scale(1.1);
+}
+
+.movie-card__watchlist--active {
+  background: var(--color-primary);
+
+  color: white;
+}
+
+.movie-card__watchlist--active:hover {
+  background: #d60038;
 }
 
 /*

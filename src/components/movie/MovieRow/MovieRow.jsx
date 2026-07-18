@@ -8,7 +8,7 @@ import MovieCard from '../MovieCard/MovieCard';
 
 import './MovieRow.css';
 
-function MovieRow({ title, subtitle, movies = [], actionText, actionPath }) {
+function MovieRow({ title, subtitle, movies = [], actionText, actionPath, onPlayClick }) {
   const rowRef = useRef(null);
 
   const scroll = (direction) => {
@@ -58,6 +58,8 @@ function MovieRow({ title, subtitle, movies = [], actionText, actionPath }) {
               key={movie.id}
 
               movie={movie}
+
+              onPlayClick={onPlayClick}
             />
           ))}
         </div>
