@@ -1,26 +1,2 @@
 #!/usr/bin/env sh
-
 npx --no -- commitlint --edit "$1"
-
-# Good commit:
-# git commit -m "feat: add movie details page"
-# use only these examples for commitlint rules:
-# feat: add search page
-
-# fix: resolve movie card navigation
-
-# docs: update readme
-
-# refactor: optimize movie service
-
-# style: improve hero banner spacing
-
-# ci: add github actions
-
-# build: update vite configuration
-
-# test: add movie service tests
-
-# perf: improve image loading
-
-# chore: upgrade dependencies
